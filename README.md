@@ -1,5 +1,9 @@
 # Marathon — a Claude Code skill that survives usage limits
 
+[![License: MIT](https://img.shields.io/github/license/cybersgk/claude-marathon-skill?color=blue)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/cybersgk/claude-marathon-skill?style=social)](https://github.com/cybersgk/claude-marathon-skill/stargazers)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-8A63D2)
+
 **Run one long task across *many* usage-limit resets, hands-off.**
 [Claude Code](https://claude.com/claude-code) now auto-continues after a usage limit
 resets — but it **stops after three consecutive continuations**, and the desktop
