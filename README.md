@@ -10,6 +10,10 @@ needs.
 > Think "render this 200-clip video batch overnight" or "refactor the whole
 > monorepo" — start it once, walk away, come back when it's done.
 
+<p align="center">
+  <img src="assets/demo.svg" alt="Marathon pausing at the usage limit and auto-resuming after the window resets" width="100%">
+</p>
+
 <!--
 Keywords: claude code skill, claude usage limit, claude code auto resume,
 claude 5-hour limit reset, claude weekly limit, long running task, overnight
