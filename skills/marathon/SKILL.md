@@ -78,3 +78,9 @@ refreshed before each sleep, in case context is ever lost.
   this once at invocation. If extra/overage usage is enabled, note that overage spend
   may let work continue past the window instead of pausing — ask which the user wants.
 - Don't use this for CI/PR watching or trivial tasks. One task per marathon.
+- **Relation to built-in auto-continue.** Claude Code (v2.1.234+) natively waits and
+  resumes after a limit resets, but stops after **three** consecutive continuations,
+  and the desktop card covers only the 5-hour limit, not weekly. Marathon's point is
+  to keep going *past* that 3-window cap and across the weekly limit. If a task will
+  clearly fit within ~3 resets, tell the user the built-in feature already handles it
+  and this skill isn't needed.

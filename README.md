@@ -1,11 +1,12 @@
 # Marathon — a Claude Code skill that survives usage limits
 
-**Run one long task across usage-limit resets, hands-off.** Marathon makes
-[Claude Code](https://claude.com/claude-code) keep going on big, multi-hour or
-multi-day jobs instead of dying when you hit the 5-hour or weekly usage limit. It
-watches your usage, pauses *before* the wall, sleeps until the window resets, and
-then resumes the task automatically — looping across as many windows as the work
-needs.
+**Run one long task across *many* usage-limit resets, hands-off.**
+[Claude Code](https://claude.com/claude-code) now auto-continues after a usage limit
+resets — but it **stops after three consecutive continuations**, and the desktop
+app's auto-continue only covers the 5-hour session limit, not the weekly one.
+Marathon is for the jobs that outlast that: it watches your usage, pauses *before*
+the wall, sleeps until the window resets, and resumes automatically — looping across
+as **many** windows as the work needs, 5-hour and weekly alike.
 
 > Think "render this 200-clip video batch overnight" or "refactor the whole
 > monorepo" — start it once, walk away, come back when it's done.
@@ -20,32 +21,38 @@ claude 5-hour limit reset, claude weekly limit, long running task, overnight
 agent, rate limit auto continue, claude code agent skill, anthropic usage limit.
 -->
 
-## Why
+## How this differs from Claude Code's built-in auto-continue
 
-When a Claude Code session hits the usage limit, the turn just ends. Nothing
-resumes on its own. People script retry loops around the CLI to cope. Marathon
-does it from *inside* the session, and crucially it **pauses before** the limit
-rather than crashing into it:
+Since v2.1.234 (Aug 2026) Claude Code has a native **"Auto-continue when limits
+reset"** feature — on by default in interactive claude.ai sessions, with a checkbox
+on the desktop app's session-limit card. For most people that's enough, and you may
+not need this skill at all. Marathon exists for the cases the built-in feature
+deliberately doesn't cover:
+
+| | Built-in auto-continue | Marathon |
+|---|---|---|
+| Resumes after a reset | ✅ | ✅ |
+| Consecutive windows | **Stops after 3**, then asks you to intervene | **Unlimited** — loops until the task is done |
+| Weekly limit | Desktop card doesn't offer it | Handles 5-hour **and** weekly |
+| When it waits | Reactively, *at* the wall | Proactively, pausing *before* at ~95% |
+| Scope | Any session, automatic | Opt-in, for one declared long task |
+
+So: for a quick overflow into the next window, use the built-in feature. For a
+**multi-day** job that spans more than three resets, or one that will hit the
+**weekly** cap, that's what Marathon is for.
+
+> Note: the built-in desktop checkbox and the CLI's `/config` "Continue
+> automatically at usage limit" setting are separate toggles. Marathon sits on top
+> of whatever you've set and keeps going past the 3-continuation cap.
+
+### Why the mechanism works
 
 - **Sleeping costs zero usage.** The rate limit counts model inference, not
   wall-clock time. A background `sleep` counting down to the reset burns nothing.
-- **It auto-resumes with full context.** When the sleep ends, the session wakes
-  itself on a fresh window and continues exactly where it left off.
-- **It loops.** Approach the limit again → pause again → resume again. That's what
-  lets a single task span many windows, even several days.
-
-## Especially useful in the Claude desktop app
-
-The terminal CLI can sit at its "resets at HH:MM" prompt and retry when the window
-refreshes, so an unattended run there has at least a crude way to continue. **The
-Claude desktop app has no such auto-continue** — when you hit the usage limit the
-turn just ends, and the task stays stopped until you come back and manually tell it
-to keep going. For a long, overnight, or multi-day job that means babysitting the
-session and catching each reset yourself.
-
-Marathon fills that gap. It pauses *before* the limit, sleeps until the window
-resets, and resumes on its own — turning the desktop app into something that can run
-a genuinely long task hands-off, which it can't do out of the box.
+- **It resumes with full context.** When the sleep ends, the session wakes itself on
+  a fresh window and continues exactly where it left off.
+- **It loops without a cap.** Approach the limit again → pause again → resume again,
+  for as many windows as the task needs.
 
 ## How it works
 
