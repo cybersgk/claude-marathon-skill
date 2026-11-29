@@ -34,6 +34,19 @@ rather than crashing into it:
 - **It loops.** Approach the limit again → pause again → resume again. That's what
   lets a single task span many windows, even several days.
 
+## Especially useful in the Claude desktop app
+
+The terminal CLI can sit at its "resets at HH:MM" prompt and retry when the window
+refreshes, so an unattended run there has at least a crude way to continue. **The
+Claude desktop app has no such auto-continue** — when you hit the usage limit the
+turn just ends, and the task stays stopped until you come back and manually tell it
+to keep going. For a long, overnight, or multi-day job that means babysitting the
+session and catching each reset yourself.
+
+Marathon fills that gap. It pauses *before* the limit, sleeps until the window
+resets, and resumes on its own — turning the desktop app into something that can run
+a genuinely long task hands-off, which it can't do out of the box.
+
 ## How it works
 
 ```
